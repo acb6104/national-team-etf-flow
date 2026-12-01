@@ -65,7 +65,9 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/
-          cp broad.html _site/
+          if [ -f broad.html ]; then
+            cp broad.html _site/
+          fi
 
       - name: 上传 Pages 文件
         uses: actions/upload-pages-artifact@v3
